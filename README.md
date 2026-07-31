@@ -1,4 +1,4 @@
-# Energy & Chain Ecosystem Breakdown
+# Energy & Chain Ecosystem Breakdown 
 
 Mirror of [Energy & Chain On-Chain Pulse](https://dune.com/za_chain/energy-chain-on-chain-pulse).
 
