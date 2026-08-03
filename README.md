@@ -40,7 +40,7 @@ Distillates (gasoline, diesel, jet) and residuals (bunker, asphalt): **no reliab
 
 ## Schedules
 
-**08:00 UTC** and **13:00–13:30 UTC**.
+**13:00 UTC**.
 
 ## Link
 
