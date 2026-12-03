@@ -1,22 +1,49 @@
 # Energy & Chain Ecosystem Breakdown
 
-**Live:** [dune.com/za_chain/energy-chain-ecosystem-breakdown](https://dune.com/za_chain/energy-chain-ecosystem-breakdown) · ID `217279`
+**Live:** [dune.com/za_chain/energy-chain-ecosystem-breakdown](https://dune.com/za_chain/energy-chain-ecosystem-breakdown) · Dashboard ID `217279`
+
+Stacked pillars that make up the ecosystem Health Index. The page asks: what is driving health today, and how are the pillars moving?
 
 **Question:** What drives ecosystem health, and how do the pillars move?
 
-Same Pulse weights. Energy **0.40** · Activity **0.30** · Fee Ease **0.30**. Pillars are those weighted scores stacked for the Crown. `composite = 0.40·Energy + 0.30·Activity + 0.30·Fee Ease`; `Health Index = PERCENT_RANK(composite)` (same as Pulse).
+## How to read
 
-## Zones
+| Zone | What you look at |
+|------|------------------|
+| **Crown** | Stacked Energy / Activity / Fee ease pillars |
+| **Scoreboard** | Composite · largest pillar · 7d % Δ · gas↔energy link |
+| **Story** | Pillar drill-downs |
+| **Context** | Scatter (`x_axis` / `y_axis`) |
+| **Vault** | Daily raw + % contribution |
 
-| Zone | Role |
+**Bands:** Weak 0–24 · Soft 25–49 · Strong 50–74 · Hot 75–100
+
+**Weights:** Energy 40% · Activity 30% · Fee ease 30%
+
+## Formula
+
+Each pillar is a ranked daily score. Stack them to rebuild the composite, then rank that composite:
+
+```text
+composite      = 0.40*Energy + 0.30*Activity + 0.30*FeeEase
+health_index   = ROUND(100 * PERCENT_RANK(composite))
+```
+
+## Caveats
+
+- Distillates (gasoline, diesel, jet) and residuals (bunker, asphalt) have no reliable on-chain coverage yet.
+- Premium `rwa_multichain.*` sources are gated.
+
+Queries refresh on a **13:00 UTC** schedule.
+
+## Repo map
+
+| Path | Role |
 |------|------|
-| Crown | Stacked Energy / Activity / Fee Ease pillars (0.40 / 0.30 / 0.30) |
-| Scoreboard | Composite · largest pillar · 7d % Δ · gas↔energy link |
-| Story | Pillar drill-downs |
-| Context | Scatter (`x_axis` / `y_axis`) |
-| Vault | Daily raw + % contribution |
+| [`sql/`](sql/) | Live-synced DuneSQL |
+| [`docs/`](docs/) | Architecture and widget notes |
 
-## Query map
+## Queries
 
 | Query | ID |
 |-------|-----|
@@ -26,10 +53,6 @@ Same Pulse weights. Energy **0.40** · Activity **0.30** · Fee Ease **0.30**. P
 | Scatter Context | [8168908](https://dune.com/queries/8168908) |
 | Vault Audit | [8168910](https://dune.com/queries/8168910) |
 
-## Gaps
+## Related
 
-Distillates (gasoline, diesel, jet) and residuals (bunker, asphalt): **no reliable on-chain coverage**. Premium `rwa_multichain.*` gated.
-
-Schedules: **13:00 UTC**.
-
-↔ Pulse: https://dune.com/za_chain/energy-chain-on-chain-pulse
+Combined index view: [Energy & Chain On-Chain Pulse](https://dune.com/za_chain/energy-chain-on-chain-pulse)
