@@ -4,7 +4,7 @@
 
 **Question:** What drives ecosystem health, and how do the pillars move?
 
-Same Pulse weights. Energy **0.40** · Activity **0.30** · Fee Ease **0.30**. Pillars are those weighted scores stacked; composite + `PERCENT_RANK` = Health Index.
+Same Pulse weights. Energy **0.40** · Activity **0.30** · Fee Ease **0.30**. Pillars are those weighted scores stacked for the Crown. `composite = 0.40·Energy + 0.30·Activity + 0.30·Fee Ease`; `Health Index = PERCENT_RANK(composite)` (same as Pulse).
 
 ## Zones
 
