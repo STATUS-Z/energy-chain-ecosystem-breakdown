@@ -56,3 +56,7 @@ Queries refresh on a **13:00 UTC** schedule.
 ## Related
 
 Combined index view: [Energy & Chain On-Chain Pulse](https://dune.com/za_chain/energy-chain-on-chain-pulse)
+
+## Live platform status
+
+The live Ecosystem dashboard still runs. After shipping, this account lost Dune write access (plan / terms change), so later methodology and caveat cleanups in this repo could not be pushed into the live queries or text widgets. Treat [`sql/`](sql/) and this README as the source of truth when they disagree with the live editor copy.
